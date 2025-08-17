@@ -1,0 +1,402 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TO BE HONEST — Hub de IAs & Prompts</title>
+  <meta name="description" content="TO BE HONEST — hub futurista com links de IAs gratuitas, prompts avançados e utilidades. MADE BY CHRIS."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0a0b10; /* AMOLED-like */
+      --bg2:#0e0f18;
+      --card:#121421;
+      --neon:#e11d48; /* magenta neon */
+      --neon2:#22d3ee; /* cyan neon */
+      --text:#f5f7ff;
+      --muted:#a5b1d6;
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow:0 10px 30px rgba(0,0,0,.55), 0 0 40px rgba(34,211,238,.08) inset;
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background: radial-gradient(1200px 600px at 10% -10%, rgba(34,211,238,.07), transparent 60%),
+                         radial-gradient(900px 600px at 110% 10%, rgba(225,29,72,.08), transparent 60%),
+                         linear-gradient(180deg, #070810 0%, #0a0b10 30%, #0a0b10 100%);
+      color:var(--text); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background-attachment: fixed; overflow-x:hidden;
+    }
+    .scanlines:before{
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background: repeating-linear-gradient(0deg, rgba(255,255,255,.02) 0 2px, transparent 2px 4px);
+      mix-blend-mode: overlay; z-index:0
+    }
+    header{
+      position:sticky; top:0; z-index:40; backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(10,11,16,.9) 0%, rgba(10,11,16,.55) 100%);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .wrap{max-width:1200px; margin:0 auto; padding:18px 18px}
+    .brand{display:flex; align-items:center; gap:14px}
+    .logo{
+      width:42px; height:42px; border-radius:12px; background: radial-gradient(120% 120% at -10% -10%, var(--neon) 0%, #6b0b26 40%, transparent 60%),
+                                               radial-gradient(120% 120% at 110% 110%, var(--neon2) 0%, #0a2c33 40%, transparent 60%),
+                                               #0b0d16; box-shadow: 0 0 20px rgba(225,29,72,.35), 0 0 30px rgba(34,211,238,.2) inset;
+    }
+    h1.title{font: 900 22px/1 Orbitron, Inter, system-ui; letter-spacing:1.5px}
+    .badge{font:700 10px/1 Inter; letter-spacing:.25em; color:var(--text); padding:8px 10px; border:1px solid rgba(255,255,255,.14); border-radius:999px; box-shadow: var(--shadow)}.hero{position:relative; overflow:hidden}
+.hero .wrap{display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; align-items:center}
+.neon{
+  font: 900 clamp(38px, 8vw, 84px)/1 Orbitron; letter-spacing:.04em;
+  text-shadow: 0 0 8px rgba(34,211,238,.6), 0 0 18px rgba(225,29,72,.5), 0 0 40px rgba(34,211,238,.35);
+}
+.subtitle{margin-top:10px; color:var(--muted); max-width:56ch}
+.grid{display:grid; grid-template-columns: repeat(4, 1fr); gap:16px}
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .grid{grid-template-columns: repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns: 1fr}
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius: var(--radius); padding:16px; box-shadow: var(--shadow);
+  position:relative; overflow:hidden; isolation:isolate;
+}
+.card:after{
+  content:""; position:absolute; inset:0; background: radial-gradient(600px 120px at 20% -20%, rgba(34,211,238,.09), transparent 50%);
+  z-index:-1;
+}
+.card h3{margin:6px 0 8px; font:800 16px/1.2 Inter}
+.card p{margin:0 0 12px; color:var(--muted); font-size:14px}
+.row{display:flex; gap:8px; flex-wrap:wrap}
+.btn{
+  --ring: rgba(34,211,238,.45);
+  display:inline-flex; align-items:center; gap:8px; border:1px solid rgba(255,255,255,.12);
+  background: linear-gradient(180deg, rgba(2,6,23,.7), rgba(2,6,23,.3));
+  color:var(--text); padding:10px 14px; border-radius:14px; cursor:pointer; text-decoration:none; font-weight:700;
+  box-shadow: 0 2px 0 rgba(255,255,255,.08) inset, 0 0 0 0 var(--ring);
+  transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.32); box-shadow: 0 0 0 6px var(--ring)}
+.btn.primary{background: linear-gradient(90deg, rgba(34,211,238,.18), rgba(225,29,72,.18)); border-color: rgba(255,255,255,.22)}
+.tag{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9be0ff}
+
+.toolbar{
+  display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:22px 0 8px
+}
+.search{flex:1; min-width:220px; position:relative}
+.search input{
+  width:100%; padding:14px 16px 14px 44px; border-radius:14px; border:1px solid rgba(255,255,255,.12); color:var(--text);
+  background: rgba(2,6,23,.5); outline:none; box-shadow: var(--shadow)
+}
+.search .icon{position:absolute; left:14px; top:50%; translate:0 -50%; opacity:.8}
+
+.chip{padding:8px 12px; border:1px solid rgba(255,255,255,.14); border-radius:999px; cursor:pointer; user-select:none}
+.chip.active{background: linear-gradient(90deg, rgba(34,211,238,.12), rgba(225,29,72,.12)); border-color: rgba(255,255,255,.3)}
+
+.flex{display:flex; gap:12px; align-items:center}
+.right{margin-left:auto}
+
+/* Splash "MADE BY CHRIS" */
+.splash{position:fixed; inset:0; background:#000; display:grid; place-items:center; z-index:9999}
+.splash .inner{ text-align:center }
+.splash h2{font:900 clamp(28px,6vw,60px)/1 Orbitron; color:var(--text); margin:0 0 10px; text-shadow:0 0 12px rgba(34,211,238,.6)}
+.splash p{color:var(--muted)}
+
+/* Modal */
+.modal{position:fixed; inset:0; background: rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index:70}
+.modal .box{background:var(--card); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:18px; max-width:680px; width:92%; box-shadow:var(--shadow)}
+.modal .box h3{margin:0 0 6px}
+
+/* Footer */
+footer{margin:60px 0 40px; text-align:center; color:var(--muted)}
+footer a{color:#9be0ff}
+
+/* Retro grid lines */
+.floor{position:absolute; inset:auto 0 -1px 0; height:340px; background:
+  linear-gradient(to bottom, rgba(34,211,238,.15), rgba(34,211,238,0) 55%),
+  
+  repeating-linear-gradient(90deg, rgba(34,211,238,.2) 0 1px, transparent 1px 80px),
+  repeating-linear-gradient(0deg, rgba(34,211,238,.2) 0 1px, transparent 1px 80px);
+  mask-image: linear-gradient(to top, black 0%, transparent 90%);
+  opacity:.5
+}
+.glow-orb{position:absolute; width:360px; aspect-ratio:1; border-radius:50%; filter: blur(80px); opacity:.3; background: radial-gradient(circle at 50% 50%, var(--neon2), transparent 60%)}
+.glow-orb.magenta{background: radial-gradient(circle at 50% 50%, var(--neon), transparent 60%)}
+
+.fav{cursor:pointer; margin-left:auto; opacity:.8}
+.fav.active{opacity:1; filter: drop-shadow(0 0 6px rgba(225,29,72,.8))}
+
+.kmenu{position:fixed; right:16px; bottom:16px; border-radius:999px; padding:12px 16px; font-weight:800; background:linear-gradient(90deg, rgba(34,211,238,.18), rgba(225,29,72,.18)); border:1px solid rgba(255,255,255,.2); box-shadow: var(--shadow); cursor:pointer}
+
+  </style>
+</head>
+<body class="scanlines">
+  <!-- SPLASH -->
+  <div class="splash" id="splash" role="dialog" aria-label="Boas-vindas">
+    <div class="inner">
+      <h2>MADE BY CHRIS</h2>
+      <p>Carregando experiência <span class="tag">retro-futurista</span>…</p>
+    </div>
+  </div>  <header>
+    <div class="wrap">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1 class="title">TO BE HONEST</h1>
+        <span class="badge">HUB DE IAs • 100% GRÁTIS</span>
+        <div class="right flex">
+          <button class="btn" id="openAbout">Sobre</button>
+          <button class="btn" id="openFavs">Favoritos</button>
+        </div>
+      </div>
+    </div>
+  </header>  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="neon">Seu portal 80s de poder IA</div>
+        <p class="subtitle">Links para IAs gratuitas que não exigem rede Tor, utilidades que funcionam no ato, e uma biblioteca de prompts avançados — tudo em PT‑BR, no visual inspirado em Stranger Things.
+        </p>
+        <div class="toolbar">
+          <div class="search">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/></svg>
+            <input id="search" placeholder="Buscar IA, área ou prompt…" aria-label="Buscar" />
+          </div>
+          <div class="chip active" data-filter="all">Tudo</div>
+          <div class="chip" data-filter="texto">Texto</div>
+          <div class="chip" data-filter="imagem">Imagem</div>
+          <div class="chip" data-filter="audio">Áudio/Voz</div>
+          <div class="chip" data-filter="vídeo">Vídeo</div>
+          <div class="chip" data-filter="produtividade">Produtividade</div>
+        </div>
+      </div>
+      <div style="position:relative">
+        <div class="floor"></div>
+        <div class="glow-orb" style="right:10%; top:-30%"></div>
+        <div class="glow-orb magenta" style="left:-10%; top:10%"></div>
+      </div>
+    </div>
+  </section>  <section class="wrap" id="cardsArea" aria-live="polite"></section>  <section class="wrap" style="margin-top:22px">
+    <h2 class="neon" style="font-size:28px">Prompts avançados (copiar 1 clique)</h2>
+    <p class="subtitle">Cole no seu modelo favorito. Use com responsabilidade: nada de violar leis, privacidade, ou direitos de terceiros.</p>
+    <div class="grid" id="promptGrid"></div>
+  </section>  <footer>
+    <p>Feito com ♥ — <strong>MADE BY CHRIS</strong> — <span class="tag">TO BE HONEST</span></p>
+    <p><small>Este hub lista serviços públicos de terceiros. Marcas e nomes pertencem aos seus donos.</small></p>
+  </footer>  <!-- Modals -->  <div class="modal" id="modalAbout" role="dialog" aria-modal="true" aria-label="Sobre o site">
+    <div class="box">
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <h3>Sobre</h3>
+        <button class="btn" data-close>Fechar</button>
+      </div>
+      <p>Visual retro 80s, neon synthwave e uma curadoria de ferramentas gratuitas que abrem direto no navegador. Nada aqui depende de Tor. Clique em <em>Abrir</em> para usar, <em>Favoritar</em> para salvar localmente, e use a busca/etiquetas para filtrar.</p>
+    </div>
+  </div>  <div class="modal" id="modalFavs" role="dialog" aria-modal="true" aria-label="Favoritos">
+    <div class="box">
+      <div class="row" style="justify-content:space-between; align-items:center">
+        <h3>Seus Favoritos</h3>
+        <div class="row">
+          <button class="btn" id="exportFavs">Exportar</button>
+          <button class="btn" id="clearFavs">Limpar</button>
+          <button class="btn" data-close>Fechar</button>
+        </div>
+      </div>
+      <div id="favList" class="grid"></div>
+    </div>
+  </div><button class="kmenu" id="kmenu" title="Atalhos">?</button>
+
+  <script>
+  // --- Data: IAs gratuitas e utilidades (sem Tor) ---
+  const tools = [
+    { name:"ChatGPT (Grátis)", desc:"Modelo GPT gratuito no navegador.", url:"https://chat.openai.com", tags:["texto"], id:"gpt_free" },
+    { name:"Gemini (Google)", desc:"Gera texto, analisa imagens, responde perguntas.", url:"https://gemini.google.com", tags:["texto","imagem"], id:"gemini" },
+    { name:"Perplexity", desc:"Busca+IA com respostas citadas.", url:"https://www.perplexity.ai", tags:["texto","produtividade"], id:"perplexity" },
+    { name:"Hugging Face Spaces", desc:"Milhares de demos de IA rodando no navegador.", url:"https://huggingface.co/spaces", tags:["texto","imagem","áudio","vídeo"], id:"hf_spaces" },
+    { name:"Leonardo.AI (free tier)", desc:"Geração de imagens com modos gratuitos.", url:"https://app.leonardo.ai", tags:["imagem"], id:"leonardo" },
+    { name:"Ideogram (free tier)", desc:"Imagens e lettering com texto.", url:"https://ideogram.ai", tags:["imagem"], id:"ideogram" },
+    { name:"Pika", desc:"Gere vídeos curtos por texto/imagem.", url:"https://pika.art", tags:["vídeo","imagem"], id:"pika" },
+    { name:"ElevenLabs (free tier)", desc:"Síntese de voz realista.", url:"https://elevenlabs.io", tags:["áudio"], id:"eleven" },
+    { name:"TTS Web (coqui.ai)", desc:"Text‑to‑Speech open source no navegador.", url:"https://tts.quest/" , tags:["áudio"], id:"coqui" },
+    { name:"AudioCraft Demos", desc:"Gerar música/áudio (pesquisa).", url:"https://huggingface.co/spaces?search=AudioCraft", tags:["áudio"], id:"audiocraft" },
+    { name:"Whisper Web", desc:"Transcreve áudio localmente (browser).", url:"https://huggingface.co/spaces/Xenova/whisper-web", tags:["áudio","produtividade"], id:"whisper" },
+    { name:"Suno (free tier)", desc:"Crie músicas por texto.", url:"https://suno.com", tags:["áudio"], id:"suno" },
+    { name:"CapCut Web", desc:"Editor de vídeo online com IA.", url:"https://www.capcut.com/editor", tags:["vídeo","produtividade"], id:"capcut" },
+    { name:"Canva", desc:"Design online com assistentes e templates.", url:"https://www.canva.com", tags:["imagem","produtividade"], id:"canva" },
+    { name:"Remove.bg", desc:"Remove fundo de imagens em 1 clique.", url:"https://remove.bg", tags:["imagem","produtividade"], id:"removebg" },
+    { name:"Stable Diffusion Web", desc:"Diffuse no navegador (WebGPU).", url:"https://stable-diffusion-web.com", tags:["imagem"], id:"sd_web" },
+    { name:"Notion AI (free plan)", desc:"Organização e escrita com IA.", url:"https://www.notion.so", tags:["produtividade","texto"], id:"notion" },
+    { name:"LibreTranslate", desc:"Tradução gratuita e open source.", url:"https://libretranslate.com", tags:["produtividade","texto"], id:"libretranslate" },
+    { name:"FlowGPT Prompts", desc:"Coleção de prompts da comunidade.", url:"https://flowgpt.com", tags:["produtividade","texto"], id:"flowgpt" },
+    { name:"PromptHero", desc:"Busca prompts para imagem e mais.", url:"https://prompthero.com", tags:["imagem","produtividade"], id:"prompthero" },
+  ];
+
+  // Prompts avançados (seguros)
+  const prompts = [
+    { title:"Copy de venda direta (produto digital)", text:`Atue como um copywriter sênior. Gere uma página curta e direta para vender o produto digital [NOME DO PRODUTO] com foco em ROI. Use: \n1) Headline com promessa específica, \n2) 3 bullets de benefícios com números, \n3) Prova com 1 estudo/estatística real (cite fonte), \n4) Oferta e call to action único. Tom: confiante, sem exageros. Saída em PT-BR.` },
+    { title:"Roteiro TikTok terror histórico", text:`Crie um roteiro de 45–60s no estilo canal dark, tema: [CASO/LORE]. Estrutura: \n• Gancho forte em 3s (choque factual) \n• Contexto cronológico curto \n• 3 cenas com cortes \n• Fecho com pergunta inquietante. \nInclua legendas prontas e sugestões de SFX.` },
+    { title:"Mix vocal BandLab (Samsung A52)", text:`Aja como produtor. Dê preset detalhado para gravação de voz no BandLab (Samsung A52), incluindo: ganho, gate, de-esser, EQ (freqs), compressor (ratio/attack/release), reverb (pre-delay/decay), saturação leve e limiter. Explique como reduzir ruído de fundo.` },
+    { title:"Pesquisa com fontes citadas", text:`Responda à pergunta [TEMA] com 3–5 parágrafos. Use 2–3 fontes confiáveis, cite-as no final com links. Diga claramente o que se sabe, o que é incerto e por quê.` },
+    { title:"Estratégia de conteúdo 7 dias", text:`Monte um calendário de 7 dias para [NICHO], 2 posts/dia (1 curto, 1 longo). Para cada item: objetivo, gancho, CTA, hashtags e métrica de sucesso.` },
+    { title:"Storyboard clipe estilo 80s", text:`Crie um storyboard de 8 cenas para videoclipe com estética 80s neon/synthwave. Descreva enquadramento, lente, paleta e transição de cada cena.` },
+    { title:"Prompt de imagem — synthwave 80s", text:`synthwave neon, wide-angle shot, retro grid, chrome text, glowing magenta and cyan lights, cinematic volumetric fog, ultra-detailed, 4k — ar 16:9` },
+  ];
+
+  // --- Renderização ---
+  const elCards = document.getElementById('cardsArea');
+  const elPromptGrid = document.getElementById('promptGrid');
+  const elSearch = document.getElementById('search');
+
+  function cardTemplate(t){
+    const faved = (getFavs().some(x=>x.id===t.id)) ? 'active' : '';
+    return `<div class="card" data-tags="${t.tags.join(' ')}" data-name="${t.name.toLowerCase()}">
+      <div class="row" style="align-items:center">
+        <span class="tag">${t.tags.join(' • ')}</span>
+        <svg class="fav ${faved}" data-fav="${t.id}" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </div>
+      <h3>${t.name}</h3>
+      <p>${t.desc}</p>
+      <div class="row">
+        <a class="btn primary" href="${t.url}" target="_blank" rel="noopener noreferrer">Abrir</a>
+        <button class="btn" data-copy="${t.url}">Copiar link</button>
+      </div>
+    </div>`
+  }
+
+  function promptTemplate(p){
+    return `<div class="card">
+      <span class="tag">Prompt</span>
+      <h3>${p.title}</h3>
+      <p style="white-space:pre-line">${p.text.replace(/`/g,'')}</p>
+      <div class="row">
+        <button class="btn primary" data-copy="${encodeURIComponent(p.text)}" data-decode>Copiar prompt</button>
+      </div>
+    </div>`
+  }
+
+  function render(){
+    elCards.innerHTML = `<div class="grid">${tools.map(cardTemplate).join('')}</div>`;
+    elPromptGrid.innerHTML = prompts.map(promptTemplate).join('');
+  }
+
+  // --- Busca & Filtro ---
+  function filterCards(){
+    const q = (elSearch.value||'').toLowerCase();
+    const activeChip = document.querySelector('.chip.active');
+    const filter = activeChip ? activeChip.dataset.filter : 'all';
+    document.querySelectorAll('#cardsArea .card').forEach(card=>{
+      const name = card.dataset.name;
+      const tags = card.dataset.tags;
+      const matchText = !q || name.includes(q) || tags.includes(q);
+      const matchTag = filter==='all' || tags.includes(filter);
+      card.style.display = (matchText && matchTag) ? '' : 'none';
+    })
+  }
+
+  document.addEventListener('click', (ev)=>{
+    const t = ev.target;
+    // copiar
+    if(t.matches('[data-copy]')){
+      const raw = t.dataset.copy;
+      const text = t.hasAttribute('data-decode') ? decodeURIComponent(raw) : raw;
+      navigator.clipboard.writeText(text).then(()=>{
+        t.textContent = 'Copiado!';
+        setTimeout(()=>t.textContent = t.hasAttribute('data-decode') ? 'Copiar prompt' : 'Copiar link', 1000);
+      })
+    }
+    // fav
+    if(t.closest('[data-fav]')){
+      const id = t.closest('[data-fav]').dataset.fav;
+      toggleFav(id);
+      t.closest('[data-fav]').classList.toggle('active');
+      buildFavs();
+    }
+    // chips
+    if(t.classList.contains('chip')){
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      t.classList.add('active');
+      filterCards();
+    }
+    // modal close
+    if(t.matches('[data-close]') || t.classList.contains('modal')){
+      t.closest('.modal').style.display='none';
+    }
+  })
+
+  elSearch.addEventListener('input', filterCards);
+
+  // Favoritos via localStorage
+  const LSKEY = 'tbh_favs_v1';
+  const getFavs = ()=>{ try{ return JSON.parse(localStorage.getItem(LSKEY)||'[]') }catch{ return [] } };
+  const saveFavs = (arr)=> localStorage.setItem(LSKEY, JSON.stringify(arr));
+  const toggleFav = (id)=>{
+    const favs = getFavs();
+    const exists = favs.find(f=>f.id===id);
+    if(exists){ saveFavs(favs.filter(f=>f.id!==id)); }
+    else{
+      const item = tools.find(t=>t.id===id);
+      if(item) favs.push({id:item.id, name:item.name, url:item.url, tags:item.tags});
+      saveFavs(favs);
+    }
+  };
+
+  // Modais
+  const modalAbout = document.getElementById('modalAbout');
+  const modalFavs = document.getElementById('modalFavs');
+  document.getElementById('openAbout').onclick = ()=> modalAbout.style.display='flex';
+  document.getElementById('openFavs').onclick = ()=> { buildFavs(); modalFavs.style.display='flex'; };
+  function buildFavs(){
+    const favList = document.getElementById('favList');
+    const favs = getFavs();
+    if(!favs.length){ favList.innerHTML = '<p class="subtitle">Sem favoritos ainda. Clique na estrela nos cards.</p>'; return; }
+    favList.innerHTML = favs.map(f=>`<div class='card'><span class='tag'>${f.tags.join(' • ')}</span><h3>${f.name}</h3><div class='row'><a class='btn primary' href='${f.url}' target='_blank' rel='noopener noreferrer'>Abrir</a></div></div>`).join('');
+  }
+  document.getElementById('exportFavs').onclick = ()=>{
+    const data = JSON.stringify(getFavs(), null, 2);
+    const blob = new Blob([data], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'favoritos_tbh.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  document.getElementById('clearFavs').onclick = ()=>{ saveFavs([]); buildFavs(); };
+
+  // Atalhos
+  document.getElementById('kmenu').onclick = ()=>{
+    alert('Atalhos:\n/ sobre — abre sobre\n/ fav — abre favoritos\n/ all, texto, imagem, áudio, vídeo, produtividade — filtra\n/ clean — limpa busca');
+  };
+  window.addEventListener('keydown', (e)=>{
+    if(e.key==='/' && !e.target.matches('input,textarea')){ e.preventDefault(); elSearch.focus(); }
+  });
+
+  // Barra de comando simples
+  elSearch.addEventListener('keydown', (e)=>{
+    if(e.key==='Enter'){
+      const v = elSearch.value.trim().toLowerCase();
+      if(v==='sobre' || v==='/sobre'){ modalAbout.style.display='flex'; return; }
+      if(v==='fav' || v==='/fav'){ buildFavs(); modalFavs.style.display='flex'; return; }
+      if(['all','texto','imagem','áudio','audio','vídeo','video','produtividade'].includes(v)){
+        const map = {audio:'áudio',video:'vídeo'}; const tag = map[v]||v;
+        document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('active', c.dataset.filter===tag || (tag==='all' && c.dataset.filter==='all')));
+        filterCards(); return;
+      }
+      if(v==='clean' || v==='/clean'){ elSearch.value=''; filterCards(); return; }
+    }
+  })
+
+  // Inicialização
+  function init(){
+    render(); filterCards();
+    // Fechar splash com leve delay para impacto visual
+    setTimeout(()=>{ document.getElementById('splash').style.display='none'; }, 900);
+  }
+  document.addEventListener('DOMContentLoaded', init);
+  </script></body>
+</html>
